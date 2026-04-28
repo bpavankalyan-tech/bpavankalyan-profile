@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of B Pavan Kalyan - Data Operation Specialist and Power BI Analyst.">
+    <title>B Pavan Kalyan | Profile | Data Specialist</title>
+    <style>
+        /* Modern CSS Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            background: #6eedfb;
+        }
+
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        abbr {
+            text-decoration: none;
+        }
+        abbr:hover {
+            color: red;
+            border-bottom: 1px solid black;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: #c8fcff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background-color: #fff;
+        }
+
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            color: #2c3e50;
+        }
+        .cardHD:hover{
+            color: red;
+            font-weight: bolder;
+        }
+
+        /* --- EXPERIENCE & EDUCATION STYLING --- */
+        .resume-item {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid #3498db;
+        }
+        .resume-item h3 { margin: 0; color: #2c3e50; font-size: 1.2rem; }
+        .date { font-weight: bold; color: #e67e22; font-size: 0.9rem; }
+        .details { font-style: italic; color: #555; display: block; margin-bottom: 5px; }
+
+        /* --- SKILL POPUP CSS --- */
+        .skills { display: flex; flex-wrap: wrap; gap: 15px; }
+        .skill-item {
+            position: relative;
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .skill-item:hover { background-color: wheat; color: red; font-weight: bolder; }
+        .popup {
+            visibility: hidden; width: 300px; background-color: #2c3e50; color: #fff;
+            text-align: center; border-radius: 10px; padding: 15px; position: absolute;
+            z-index: 10; bottom: 125%; left: 50%; margin-left: -100px; opacity: 0;
+            transition: opacity 0.4s, transform 0.4s; font-size: 0.85rem;
+            font-weight: normal; box-shadow: 0 5px 15px rgba(0,0,0,0.3); pointer-events: none;
+        }
+        .popup::after {
+            content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px;
+            border-width: 5px; border-style: solid; border-color: #2c3e50 transparent transparent transparent;
+        }
+        .skill-item:hover .popup { visibility: visible; opacity: 1; transform: translateY(-10px); }
+
+        /* --- GRID FOR HOBBIES & ABILITIES --- */
+        .grid-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        ul { padding-left: 20px; }
+
+        /* --- PERSONAL DETAILS TABLE --- */
+        .details-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .details-table td { padding: 8px 0; border-bottom: 1px solid #b3eef2; }
+        .label { font-weight: bold; width: 150px; color: #2c3e50; }
+
+        /* --- BUTTONS & CONTACT --- */
+        .btn {
+            display: inline-block; background: #f77402; color: white; padding: 10px 25px;
+            text-decoration: none; border-radius: 5px; margin-top: 10px; transition: background 0.3s;
+        }
+        .btn:hover { background: #d35400; }
+        .highlight { color: #3498db; font-size: 1.1rem; font-weight: bold; }
+
+        .whatsappbtn {
+            display: inline-block; background: #2da70e; color: white; padding: 05px 10px;
+            text-decoration: none; border-radius: 20px; margin-top: 10px; transition: background 0.3s;
+        }
+
+        .whatsappbtn:hover { background: #94f87b; color:black;}
+        .highlight { color: #3498db; font-size: 1.1rem; font-weight: bold; }
+
+        @media (max-width: 600px) { .grid-section { grid-template-columns: 1fr; } }
+
+        /* --- NEW NAVIGATION STYLING --- */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: rgba(44, 62, 80, 0.8); /* Semi-transparent dark */
+            padding: 10px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px); /* Glass effect */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 20px; /* Your requested 20px radius */
+            transition: all 0.4s ease;
+        }
+
+        .nav-link:hover {
+            background: #6eedfb; /* Matches your body background */
+            color: #2c3e50;
+            transform: scale(1.05);
+        }
+
+        /* Responsive Nav for Mobile */
+        @media (max-width: 768px) {
+            .navbar {
+                top: auto;
+                bottom: 20px;
+                right: 50%;
+                transform: translateX(50%);
+                width: 90%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+        <h1>B Pavan Kalyan</h1>
+        <p>Data Operation Specialist | Power BI and MIS analyst | Professional Learning Developer</p>
+        <p>Smart Thinker | Innovator | Quick Learner | Pressure Controller</p>
+    </header>
+
+    <div class="container">
+        <section class="card" id="about">
+            <h2 class="HD">About Me</h2>
+            <p class="highlight">Turning complex problems into simple digital experiences.</p>
+            <p>I am a passionate learning individual looking to solve complex problems with simple solutions. I love creating clean, efficient code and beautiful user interfaces.</p>
+            <p>With a strong foundation in modern web technologies, I specialize in turning complex requirements into elegant digital solutions.</p>
+            <p><strong>My Goal:</strong> To join a forward-thinking team where I can contribute to high-impact projects and continue growing as a Learning professional.</p>
+        </section>
+
+        <section class="card">
+            <h2 class="HD">Professional	Summary</h2>
+            <p class="highlight">10+ years of dedicated experience in Data Management and Office Operations.</p> 
+                <p>Proven expertise in <strong>Advanced MS Excel (XLOOKUP, Pivot Tables, Data Visualization) Business Intelligence
+                 leveraging an intermediate mastery of Power BI </strong>(DAX, Modeling) to transform complex datasets into interactive, 
+                 actionable dashboards. Seeking a challenging role in an IT-driven environment to leverage analytical 
+                 skills and operational efficiency.</p>
+        </section>
+
+        <section class="card" id="experience">
+            <h2 class="HD">Experience</h2>
+            <div class="resume-item">
+                <h3>Raghava Asset Finance pvt ltd, Tirupati</h3>
+                <span class="details">Role: ADMIN Branch Executive</span>
+                <span class="date">JUNE 2017 - PRESENT</span>
+                <p>
+                    <ul>
+                        <li>Managing end-to-end financial data for auto-finance operations using <b>Advanced Excel.</b></li>
+                        <li>Generating weekly and monthly MIS reports to track collections, sales, and customer follow-ups</li>
+                        <li>Automated data entry processes using Excel formulas, reducing manual errors by 30%.</li>
+                        <li>Overseeing office administration, Cash Handling, documentation, file handling and high-level CCTV security monitoring.</li>
+</ul></p>
+            </div>
+            <div class="resume-item">
+                <h3><abbr title="Mission for Elimination of Poverty in Municipal Areas">MEPMA</abbr>, Tirupati</h3>
+                <span class="details">Role: <abbr title="Data Entry Operator">DEO</abbr> & <abbr title="Computer Operator">CO</abbr></span>
+                <span class="date">MAY 2016 -  DECEMBER 2017</span>
+                <p><ul><li>Data Entry work, Community Organization and Productivity Training.</li></ul></p>
+                <p><ul><li>Maintained large-scale community databases and ensured 100% data accuracy.</li></ul></p>
+            </div>
+            <div class="resume-item">
+                <h3>Annamayya Restaurant, Tirumala</h3>
+                <span class="details">Role: SUPERVISOR</span>
+                <span class="date">JULY 2015 - DECEMBER 2015</span>
+                <p>Customer Receiving, Table allotment, and Order management.</p>
+            </div>
+        </section>
+
+        <section class="card" id="skills">
+            <h2 class="HD">My Skills</h2>
+            <div class="skills">
+                <div class="skill-item">MS Office Suite 
+                    <span class="popup"> Professional at <strong>Word Document, Power Point, Advanced Excel </strong>: XLOOKUP, VLOOKUP, Pivot Tables, Slicers, Data Validation.
+                    </span></div>
+                <div class="skill-item">Google Work Space 
+                    <span class="popup">Professional at <strong> Sheets, Docs, G Keep, G Slides, &nbsp;G mail</strong>, App Sheet Extention</span></div>
+                <div class="skill-item">AI promting 
+                    <span class="popup"> Language models : Gemini Ai | Chat GPT | Copilot | Grok Ai | Deep Seek</span></div>  
+                <div class="skill-item">HTML5 <small> &</small> CSS3
+                    <span class="popup"> Build structured & SEO-friendly designs. Master advanced layouts and animations.</span></div>
+                <div class="skill-item">UI Design 
+                    <span class="popup">Goal: Create beautiful user interfaces.</span></div>
+                <div class="skill-item">Power BI 
+                    <span class="popup">Data Visualization: Power BI (Intermediate), Interactive Dashboards, Matrix Reports, Conditional Formatting.</span></div>
+                <div class="skill-item">Data Analysis - Modeling
+                    <span class="popup"><pre>DAX (Data Analysis Expressions), 
+    Data Cleaning, Trend Analysis, 
+    MIS Reporting, Dashboard Creation. 
+    Relationship Management, 
+    Calculated Columns & Measures.</pre></span></div>
+                <div class="skill-item">ETL DataPrep
+                    <span class="popup"><strong>Power Query</strong> ( Data Cleaning, Transformation, Merging/Appending ).</span></div>
+                    <div class="skill-item">Operational Skill
+                    <span class="popup"> Inventory Management, Documentation, CCTV Monitoring, Team Coordination.</span></div>
+            </div>
+        </section>
+
+        <div class="grid-section">
+            <section class="card" id="education">
+                <h2 class="HD">Education</h2>
+                <div class="resume-item">
+                    <h3>Intermediate (<abbr title="Andhra Pradesh Open School Society">APOSS</abbr>)</h3>
+                    <span class="details">Raja Junior College, Srikalahasti</span>
+                    <span class="date">2015 - 2016</span>
+                </div>
+                <div class="resume-item">
+                    <h3><abbr title="Secondary School Certificate">SSC</abbr></h3>
+                    <span class="details">Zilla Parishad High School, BN Kandriga</span>
+                    <span class="date">2007 - 2012</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="HD">Hobbies</h2>
+                <ul>
+                    <li>Reading motivational books</li>
+                    <li>Writing short stories</li>
+                    <li>Daily Exercise & Meditation</li>
+                    <li>Playing online & offline games</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2 class="HD">Personal Profile</h2>
+            <table class="details-table">
+                <tr><td class="label">Father's Name</td><td>Late B. Parandhamaiah</td></tr>
+                <tr><td class="label">Mother's Name</td><td>B. Chengamma</td></tr>
+                <tr><td class="label">Date of Birth</td><td>22nd December 1997</td></tr>
+                <tr><td class="label">Languages</td><td>TELUGU and ENGLISH</td></tr>
+                <tr><td class="label">Address</td><td>3-401, Arundati Wada, B.N. Kandriga, Tirupati - 517640</td></tr>
+            </table>
+        </section>
+
+        <section class="card" id="contact">
+            <h2 class="HD">Contact Me</h2>
+            <p>Email: <strong>bpavankalyan559@gmail.com</strong></p>
+            <a href="mailto:bpavankalyan559@gmail.com" class="btn">📩 Send an Email</a>
+            <p>Mobile: <strong>+91 7337224558</strong></p>
+            <a href="https://wa.me/+917337224558" class="whatsappbtn" target="_blank"> 💬 Send Whatsapp</a>
+        </section>
+    </div>
+
+</body>
+</html>
